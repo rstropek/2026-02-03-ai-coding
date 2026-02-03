@@ -1,19 +1,21 @@
 import { useState } from "react";
+import "./Calculator.css";
 
 function Calculator() {
   const [num1, setNum1] = useState("");
   const [num2, setNum2] = useState("");
+  const [num3, setNum3] = useState("");
   const [result, setResult] = useState<number | null>(null);
 
   const handleAdd = () => {
-    const sum = parseFloat(num1) + parseFloat(num2);
+    const sum = parseFloat(num1) + parseFloat(num2) + parseFloat(num3);
     setResult(sum);
   };
 
   return (
     <div>
       <h1>Calculator</h1>
-      <p>Enter two numbers and click Add to see the result.</p>
+      <p>Enter three numbers and click Add to see the result.</p>
       
       <div className="calculator-form">
         <div className="input-group">
@@ -35,6 +37,17 @@ function Calculator() {
             value={num2}
             onChange={(e) => setNum2(e.target.value)}
             placeholder="Enter second number"
+          />
+        </div>
+
+        <div className="input-group">
+          <label htmlFor="num3">Number 3:</label>
+          <input
+            id="num3"
+            type="number"
+            value={num3}
+            onChange={(e) => setNum3(e.target.value)}
+            placeholder="Enter third number"
           />
         </div>
 

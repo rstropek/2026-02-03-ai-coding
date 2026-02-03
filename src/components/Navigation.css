@@ -1,0 +1,32 @@
+.navbar {
+  background-color: var(--color-accent);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  & ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+
+    & li {
+      display: inline;
+
+      & a {
+        color: var(--color-background);
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: var(--color-accent-light);
+        }
+
+        &:active {
+          background-color: var(--color-accent-dark);
+        }
+      }
+    }
+  }
+}
